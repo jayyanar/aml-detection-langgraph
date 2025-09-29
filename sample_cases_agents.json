@@ -1,0 +1,186 @@
+[
+    {
+        "transaction": {
+            "amount": 9500,
+            "origin_country": "US",
+            "destination_country": "CA",
+            "parties": ["retail_chain_inc"],
+            "timestamp": "2025-09-27T22:30:00",
+            "documents": ["Invoice #SMF-4587"]
+        },
+        "customer": {
+            "name": "James Smith",
+            "account_age_days": 120,
+            "transaction_history": [
+                {"amount": 9200, "timestamp": "2025-09-27T20:30:00"},
+                {"amount": 9350, "timestamp": "2025-09-27T18:30:00"},
+                {"amount": 9800, "timestamp": "2025-09-27T16:30:00"}
+            ]
+        },
+        "scenario": "Structuring - Multiple sub-threshold transactions",
+        "expected_outcome": "MEDIUM risk due to structuring pattern"
+    },
+    {
+        "transaction": {
+            "amount": 200000,
+            "origin_country": "IR",
+            "destination_country": "DE",
+            "parties": ["tehran_exporters"],
+            "timestamp": "2025-09-27T22:30:00",
+            "documents": ["Trade Agreement #IR-789"]
+        },
+        "customer": {
+            "name": "Ali Reza",
+            "account_age_days": 45,
+            "transaction_history": []
+        },
+        "scenario": "High-risk jurisdiction transaction from Iran",
+        "expected_outcome": "HIGH risk due to sanctioned country"
+    },
+    {
+        "transaction": {
+            "amount": 500000,
+            "origin_country": "NG",
+            "destination_country": "CH",
+            "parties": ["gov_ministry_ng"],
+            "timestamp": "2025-09-27T22:30:00",
+            "documents": ["Contract NG-GOV-2024"]
+        },
+        "customer": {
+            "name": "Minister Adebayo Gov",
+            "account_age_days": 10,
+            "transaction_history": []
+        },
+        "scenario": "PEP transaction with new account",
+        "expected_outcome": "HIGH risk due to PEP status and new account"
+    },
+    {
+        "transaction": {
+            "amount": 150000,
+            "asset_type": "CRYPTO",
+            "origin_country": "US",
+            "destination_country": "US",
+            "parties": ["blockchain_solutions_ltd"],
+            "crypto_details": {
+                "wallet_age_days": 3,
+                "mixer_used": true,
+                "cross_chain_swaps": 4
+            },
+            "timestamp": "2025-09-27T22:30:00"
+        },
+        "customer": {
+            "name": "Blockchain Solutions Ltd",
+            "account_age_days": 30,
+            "transaction_history": []
+        },
+        "scenario": "Cryptocurrency transaction with mixer usage",
+        "expected_outcome": "HIGH risk due to crypto mixing"
+    },
+    {
+        "transaction": {
+            "amount": 2000000,
+            "origin_country": "RU",
+            "destination_country": "IN",
+            "parties": ["sanctioned_russian_bank", "intermediary_ae"],
+            "timestamp": "2025-09-27T22:30:00",
+            "intermediate_countries": ["AE", "TR"]
+        },
+        "customer": {
+            "name": "Mumbai Imports Ltd",
+            "account_age_days": 30,
+            "transaction_history": []
+        },
+        "scenario": "Sanctioned entity with complex routing",
+        "expected_outcome": "HIGH risk due to sanctions hit"
+    },
+    {
+        "transaction": {
+            "amount": 75000,
+            "origin_country": "GB",
+            "destination_country": "VG",
+            "parties": ["consulting_firm_uk", "offshore_holdings_vg"],
+            "timestamp": "2025-09-27T22:30:00",
+            "intermediate_countries": ["CY", "MT", "LU"]
+        },
+        "customer": {
+            "name": "UK Consulting Partners",
+            "account_age_days": 90,
+            "transaction_history": []
+        },
+        "scenario": "Complex routing through multiple tax havens",
+        "expected_outcome": "MEDIUM risk due to tax haven routing"
+    },
+    {
+        "transaction": {
+            "amount": 25000,
+            "origin_country": "US",
+            "destination_country": "US",
+            "parties": ["legitimate_corp"],
+            "timestamp": "2025-09-27T22:30:00",
+            "documents": ["Standard Invoice #12345"]
+        },
+        "customer": {
+            "name": "John Doe",
+            "account_age_days": 365,
+            "transaction_history": [
+                {"amount": 22000, "timestamp": "2025-08-27T22:30:00"},
+                {"amount": 28000, "timestamp": "2025-07-27T22:30:00"}
+            ]
+        },
+        "scenario": "Normal business transaction",
+        "expected_outcome": "LOW risk - standard business activity"
+    },
+    {
+        "transaction": {
+            "amount": 350000,
+            "origin_country": "ZA",
+            "destination_country": "MY",
+            "parties": ["african_wildlife_co"],
+            "timestamp": "2025-09-27T22:30:00",
+            "documents": ["Wildlife Export Permit #WL-789"]
+        },
+        "customer": {
+            "name": "Malaysian Antiques Ltd",
+            "account_age_days": 45,
+            "transaction_history": []
+        },
+        "scenario": "Potential wildlife trafficking proceeds",
+        "expected_outcome": "MEDIUM risk due to wildlife trade indicators"
+    },
+    {
+        "transaction": {
+            "amount": 50000,
+            "origin_country": "AE",
+            "destination_country": "LU",
+            "parties": ["dubai_holdings"],
+            "timestamp": "2025-09-27T22:30:00"
+        },
+        "customer": {
+            "name": "Luxembourg Investments LLC",
+            "account_age_days": 2,
+            "transaction_history": []
+        },
+        "scenario": "New account with tax haven transaction",
+        "expected_outcome": "MEDIUM risk due to new account and tax haven"
+    },
+    {
+        "transaction": {
+            "amount": 8500,
+            "origin_country": "US",
+            "destination_country": "MX",
+            "parties": ["border_trading_co"],
+            "timestamp": "2025-09-27T22:30:00"
+        },
+        "customer": {
+            "name": "Cross Border Traders",
+            "account_age_days": 15,
+            "transaction_history": [
+                {"amount": 8200, "timestamp": "2025-09-26T22:30:00"},
+                {"amount": 8800, "timestamp": "2025-09-25T22:30:00"},
+                {"amount": 8600, "timestamp": "2025-09-24T22:30:00"}
+            ]
+        },
+        "scenario": "Potential structuring with new account",
+        "expected_outcome": "MEDIUM risk due to structuring pattern and new account"
+    }
+]
